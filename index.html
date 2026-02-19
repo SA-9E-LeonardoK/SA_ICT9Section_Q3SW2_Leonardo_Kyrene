@@ -1,0 +1,287 @@
+<!DOCTYPE html> <!-- Tells the browser this is an HTML5 document -->
+
+<html>
+<head>
+
+    <!-- Title shown in the browser tab -->
+    <title>Q3 Seatwork 2 ౨ৎ</title>
+
+    <!-- Bootstrap CSS framework for ready-made styles -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts: Epilogue + Fredoka (replaces local font files to fix loading issue) -->
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&family=Fredoka:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+
+      /* Style for summary tag */
+      summary{
+        background-color: pink;
+      }  
+
+      /* Set fixed height and width for store images */
+      #villman, #silicon, #express{
+          height: 100px;
+          width: 300px;
+      }
+
+      /* Make row display horizontally using flexbox */
+      .row {
+        display: flex;
+        text-align: center;
+      }
+
+      /* Make each div inside row share equal space */
+      .row div {
+        flex: 1; 
+      }
+
+      /* Style for the budget container */
+      #brands{
+        width: 860px;
+        background-color: rgb(255, 251, 207); 
+        padding: 20px;
+        margin-right: 40px;
+      }
+
+      /*PNG*/
+      #png { flex-shrink: 0; padding-top: 20px; }
+      #png img { height: 160px; width: 160px; border-radius: 50%; }
+
+      /* Layout */
+      #main_layout { display: flex; align-items: flex-start; justify-content: center; gap: 20px; }
+      #right_section { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+      #button_row { display: flex; gap: 20px; justify-content: center; }
+      #input_row { display: flex; gap: 10px; justify-content: center; }
+
+      /* Genre dropdown */
+      #genre { text-align: center; font-size: 18px; color: #072f70; width: 220px; }
+
+      /* Navbar gradient background */
+      .navbar{
+        background-color: #ea7e9e;
+      }
+
+      body {
+        font-family: 'Epilogue', sans-serif;
+        letter-spacing: -1px;
+        background-image: url('wallpaper.jpg');
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+
+      h1 {
+        font-family: 'Fredoka', sans-serif;
+        color: white;
+        text-shadow: 2px 2px #484a49;
+      }
+
+      /* Main buttons styling */
+      .buttons, .brand_btn{
+        color: white;
+        background-color: #ea7e9e; 
+        border: 3px solid #c45c7a;
+        border-radius: 20px;
+        width: 300px;
+        font-size: 20px;
+        cursor: pointer;
+      }
+
+      /* Brand buttons smaller font */
+      .brand_btn{
+        font-size: 15px;
+        background-image: linear-gradient(to right, #c45c7a, #ea7e9e);
+      }
+
+      /* Laptop gif size */
+      #laptop{
+        height: 60px;
+        width: 60px;
+      }
+
+      /* Budget input styling */
+      #budget{
+        text-align: center;
+        font-size: 25px;
+        color: #072f70;
+      }
+
+      /* Footer styling */
+      .footer {
+        margin-top: 10%;
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        color: white;
+      }
+
+      /* Bold background */
+      b{
+        background-color: #ea7e9e;
+      }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar navbar-expand-md">
+  <div class="container-fluid">
+
+    <!-- Left side links -->
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" href="#" style="font-size: 20px; color: white;">Shop</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#" style="font-size: 20px; color: white;">Locate</a>
+      </li>
+    </ul>
+
+    <!-- Center Title -->
+    <center>
+      <h1> Product Locator࣪  ౨ৎ˚₊ </h1>
+    </center>
+
+    <!-- Search Bar -->
+    <form class="d-flex">
+      <input class="form-control me-2" type="text" placeholder="Search">
+      <button class="btn btn-primary" type="button">Search</button>
+    </form>
+
+  </div>
+</nav>
+
+<br>
+
+<!-- BUDGET SECTION -->
+<center>
+<div id="main_layout">
+
+  <!-- Left: CD gif -->
+  <div id="png">
+    <img src="cd.png">
+  </div>
+
+  <!-- Right: yellow box + buttons stacked -->
+  <div id="right_section">
+
+    <!-- Yellow box with form -->
+    <div id="brands">
+      <form>
+        <h1> ⋆‧°𓏲 Music Around the World! ּ𝄢 </h1>
+        <h3>
+          Enter your budget, pick your preferred genre, and we'll find the right ones for you!
+        </h3>
+
+        <!-- Budget + Genre side by side -->
+        <div id="input_row">
+          <input type="text" class="form-control" id="budget" placeholder="Enter budget here...">
+          <select class="form-control" id="genre">
+            <option value="" disabled selected>Select genre...</option>
+            <option value="Pop">Pop</option>
+            <option value="R&B / Soul">R&B / Soul</option>
+            <option value="K-Pop">K-Pop</option>
+            <option value="Jazz">Jazz</option>
+            <option value="Classical">Classical</option>
+            <option value="Rock">Rock</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </form>
+    </div>
+
+    <!-- Buttons below the yellow box -->
+    <div id="button_row">
+
+      <div>
+        <button class="buttons btn" onclick="showBrand()">
+          Brand & Discounts
+        </button>
+        <div id="brand"></div>
+      </div>
+
+      <div>
+        <button class="buttons btn" onclick="showStore()">
+          Store Location
+        </button>
+        <div id="stores"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+</center>
+
+<!-- JAVASCRIPT SECTION -->
+<script>
+
+  // Function runs when Brand & Discounts button is clicked
+  function showBrand(){
+
+    // Get value from input field and convert to number
+    let budget = Number(document.getElementById('budget').value);
+
+    // Get selected genre
+    let genre = document.getElementById('genre').value || 'your selected genre';
+
+    // Compute 20% discount
+    let disc = budget * 0.20;
+
+    // Format discount to 2 decimal places
+    let finalPrice = disc.toFixed(2);
+
+    // Display brands and discount inside "brand" div
+    document.getElementById("brand").innerHTML =
+
+      "<br><b style='color: white;'>Recommended Labels for <span style='color: #ffd6e7;'>" + genre + "</span>:<br>" +
+
+      "<button class='brand_btn btn'>Universal Music</button><br>" +
+
+      "<button class='brand_btn btn'>Sony Music</button><br>" +
+
+      "<button class='brand_btn btn'>Warner Records</button><br>" +
+
+      "<br><br>You are eligible for: " +
+
+      "<span style='color: red;'><kbd style='font-size: 25px;'>" +
+      finalPrice +
+      "</kbd></span> discount.</b>";
+  }
+
+
+  // Function runs when Store Location button is clicked
+  function showStore(){
+
+    // Insert store information inside "stores" div
+    document.getElementById("stores").innerHTML =
+
+      "<br><b style='color: white;'>🎵 Backspacer Records<br>" +
+      "<i>2nd Floor D'Ace Plaza, United St. corner Brixton St., <br>Barangay Kapitolyo, Pasig, Metro Manila</i><br>" +
+      "Open: 11:00 AM – 7:00 PM (Daily)</b><br>" +
+
+      "<br><b style='color: white;'>🎵 Plaka Express Records<br>" +
+      "<i>50 Palawan St., Bagong Pag-Asa, Quezon City</i><br>" +
+      "Open: Check their Facebook page</b><br>" +
+
+      "<br><b style='color: white;'>🎵 Treskul Records & Cafe<br>" +
+      "<i>Cubao Expo, Gen. Romulo Avenue, Cubao, Quezon City</i><br>" +
+      "Open: 1:00 PM – 10:30 PM (Tue–Sun)</b>";
+  }
+
+</script>
+
+<br><br><br>
+
+<!-- FOOTER -->
+<div class="footer">
+  <hr style="color:white;">
+  <center>&copy; <label style="color:white;">Student Name</label></center>
+</div>
+
+</body>
+</html>
